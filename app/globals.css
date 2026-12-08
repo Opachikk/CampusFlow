@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body { background: #04060d; }
+body { color: #fff; -webkit-font-smoothing: antialiased; }
+
+@layer components {
+  /* CampusFlow glass: clear, dark, thin gradient edge (not frosted) */
+  .glass, .glass-pill, .btn-glass, .chip {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.012) 100%);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .glass, .btn-glass { box-shadow: 0 10px 28px rgba(0,0,0,0.22); }
+  .glass::before, .glass-pill::before, .btn-glass::before, .chip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.07) 38%, rgba(255,255,255,0.05) 62%, rgba(255,255,255,0.22) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+  .glass { border-radius: 28px; }
+  .glass-pill, .btn-glass, .chip { border-radius: 999px; }
+  .btn-glass {
+    display: flex; height: 56px; width: 100%;
+    align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 600;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .btn-glass:active { transform: scale(0.98); }
+  .btn-primary { background: linear-gradient(180deg, rgba(43,199,214,0.28), rgba(43,199,214,0.10)); color: #fff; }
+  .btn-primary::before { background: linear-gradient(145deg, rgba(43,199,214,0.95), rgba(43,199,214,0.3)); }
+  .chip { padding: 6px 16px; font-size: 14px; font-weight: 500; white-space: nowrap; color: rgba(255,255,255,0.9); transition: color .2s, background .2s; }
+  .chip-active { color: #2BC7D6; background: rgba(43,199,214,0.14); }
+  .chip-active::before { background: linear-gradient(145deg, rgba(43,199,214,0.9), rgba(43,199,214,0.35)); }
+  .eyebrow { @apply text-[12px] font-semibold uppercase tracking-[0.08em] text-accent; }
+  .h-section { @apply text-[22px] font-bold tracking-tight; }
+  .field { @apply h-12 w-full bg-transparent px-5 text-[16px] outline-none placeholder:text-white/40; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Screens were designed with a 58px top gap for a status bar. The app has no fake status bar,
+   so pages start higher (and respect the real notch / status bar on phones). */
+.pt-\[58px\] { padding-top: calc(env(safe-area-inset-top, 0px) + 28px); }

@@ -1,0 +1,17 @@
+/* ---------- Glass page transitions (View Transitions API) ---------- */
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(.22,.8,.2,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(page)  { animation: vt-out .24s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(page)  { animation: vt-in .46s cubic-bezier(.22,.8,.2,1) .05s both; }
+::view-transition-old(ambient), ::view-transition-new(ambient) { animation-duration: .6s; }
+@keyframes vt-out { to   { opacity: 0; filter: blur(12px); transform: scale(.985); } }
+@keyframes vt-in  { from { opacity: 0; filter: blur(16px); transform: translateY(14px) scale(.992); } }
+
+/* Fallback for browsers without view transitions */
+@keyframes page-in { from { opacity: 0; filter: blur(8px); transform: translateY(8px); } to { opacity: 1; filter: none; transform: none; } }
+@supports not (view-transition-name: none) { .page-in { animation: page-in .35s ease-out both; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .page-in { animation: none !important; }
+}
