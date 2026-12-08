@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   title: 'CampusFlow — Your campus, in sync.',
   description: 'Discover events, join clubs and plan your week on campus.',
   manifest: '/manifest.json',
-  icons: { icon: '/icon.svg', apple: '/icon.svg' },
+  icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192', type: 'image/png' }], apple: '/apple-touch-icon.png' },
+  appleWebApp: { capable: true, title: 'CampusFlow', statusBarStyle: 'black' },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
