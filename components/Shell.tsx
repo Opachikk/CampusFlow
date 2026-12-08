@@ -32,7 +32,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <main
           key={path}
           className="page-in no-scrollbar relative z-10 h-full overflow-y-auto"
-          style={{ viewTransitionName: 'page' }}
         >
           {ready && !redirecting ? children : null}
         </main>

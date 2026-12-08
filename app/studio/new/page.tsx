@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useTransitionRouter as useRouter } from 'next-view-transitions';
+import { useRouter } from 'next/navigation';
 import { CLUBS, INTERESTS } from '@/lib/data';
 import { dateFor, dow, fmtTime } from '@/lib/dates';
 import { useApp } from '@/lib/store';

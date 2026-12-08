@@ -1,7 +1,7 @@
 'use client';
 
-import { Link } from 'next-view-transitions';
-import { useTransitionRouter as useRouter } from 'next-view-transitions';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight } from './Icons';
 import { HUES, type CampusEvent, type Club } from '@/lib/data';
 import { dateFor, dow, fmtTime } from '@/lib/dates';

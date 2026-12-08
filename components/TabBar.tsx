@@ -1,4 +1,4 @@
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 import { BookIcon, HomeIcon, MapIcon, SearchIcon } from './Icons';
 import LiquidGlass from './LiquidGlass';
 import { cn } from './ui';
@@ -20,7 +20,6 @@ export default function TabBar({ path }: { path: string }) {
       bezel={20}
       refraction={28}
       className="glass absolute inset-x-4 bottom-4 z-20 flex h-16 items-center px-2"
-      style={{ viewTransitionName: 'tabbar' }}
     >
       {TABS.map(({ href, label, Icon }) => (
         <Link

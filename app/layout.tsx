@@ -7,7 +7,6 @@ import './ambient.css';
 import './sidebar.css';
 import { AppProvider } from '@/lib/store';
 import Shell from '@/components/Shell';
-import { ViewTransitions } from 'next-view-transitions';
 
 export const metadata: Metadata = {
   title: 'CampusFlow — Your campus, in sync.',
@@ -27,14 +26,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ViewTransitions>
-      <html lang="en">
+    <html lang="en">
         <body className="font-sans">
           <AppProvider>
             <Shell>{children}</Shell>
           </AppProvider>
         </body>
-      </html>
-    </ViewTransitions>
+    </html>
   );
 }

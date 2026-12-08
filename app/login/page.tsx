@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 import { DEMO_USER } from '@/lib/data';
 import { useApp } from '@/lib/store';
 import { Field } from '@/components/ui';

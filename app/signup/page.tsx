@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 import { INTERESTS } from '@/lib/data';
 import { useApp } from '@/lib/store';
 import { ChevronLeft } from '@/components/Icons';

@@ -1,8 +1,8 @@
 'use client';
 
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { useTransitionRouter as useRouter } from 'next-view-transitions';
+import { useRouter } from 'next/navigation';
 import { getClub } from '@/lib/data';
 import { dateFor, dow, fmtTime, relativeDay } from '@/lib/dates';
 import { useApp } from '@/lib/store';

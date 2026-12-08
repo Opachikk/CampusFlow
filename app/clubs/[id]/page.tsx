@@ -1,6 +1,6 @@
 'use client';
 
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { CLUBS, HUES, sortEvents } from '@/lib/data';
 import { useApp } from '@/lib/store';

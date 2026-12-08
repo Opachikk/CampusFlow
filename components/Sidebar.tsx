@@ -1,6 +1,6 @@
 'use client';
 
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 import { AVATARS } from '@/lib/data';
 import { useApp } from '@/lib/store';
 import { getTheme } from '@/lib/themes';
@@ -18,7 +18,7 @@ export default function Sidebar() {
 
       <aside
         className={cn('sb-panel transition-transform duration-[380ms] ease-[cubic-bezier(.22,.8,.2,1)]', sidebarOpen ? 'translate-x-0' : 'translate-x-[110%]')}
-        style={{ ['--sb-a' as string]: palette.blue, ['--sb-b' as string]: palette.violet, ['--sb-c' as string]: palette.teal, ['--sb-bg' as string]: palette.bg }}
+        style={{ visibility: sidebarOpen ? 'visible' : 'hidden', transitionProperty: 'transform, visibility', transitionDelay: sidebarOpen ? '0s' : '0s, .38s', ['--sb-a' as string]: palette.blue, ['--sb-b' as string]: palette.violet, ['--sb-c' as string]: palette.teal, ['--sb-bg' as string]: palette.bg }}
       >
         <button onClick={close} aria-label="Close" className="sb-round absolute left-3 top-[18px] h-[34px] w-[34px]">
           <ChevronRight width={17} height={17} strokeWidth={1.4} />

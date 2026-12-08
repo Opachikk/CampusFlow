@@ -16,8 +16,12 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
   tint?: string;        // body tint colour
 };
 
-const isChromium = () =>
-  typeof navigator !== 'undefined' && /Chrome\//.test(navigator.userAgent) && !/Firefox|OPR\//.test(navigator.userAgent);
+// The refraction filter is only used on desktop Chromium. Phones (iOS Safari can't do it at all, and
+// the 3-pass displacement is heavy for mobile GPUs) get a light, crisp glass instead.
+const canRefract = () =>
+  typeof navigator !== 'undefined' &&
+  /Chrome\//.test(navigator.userAgent) && !/Firefox|OPR\//.test(navigator.userAgent) &&
+  typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine)').matches;
 
 function buildMap(w: number, h: number, radius: number, bezel: number) {
   const s = 2; // render the map at 2x for smooth edges
@@ -74,7 +78,7 @@ export default function LiquidGlass({
   const [ok, setOk] = useState(false);
   const [fx, setFx] = useState<{ w: number; h: number; map: string } | null>(null);
 
-  useEffect(() => setOk(isChromium()), []);
+  useEffect(() => setOk(canRefract()), []);
 
   useEffect(() => {
     if (!ok || !ref.current) return;
@@ -91,7 +95,7 @@ export default function LiquidGlass({
   }, [ok, radius, bezel]);
 
   const id = `lg-${uid}`;
-  const filter = fx ? `url(#${id})` : 'blur(14px) saturate(1.5)';
+  const filter = fx ? `url(#${id})` : 'blur(8px) saturate(1.5)';
   const sR = refraction * 2, sG = sR * 0.94, sB = sR * 0.88; // different bend per colour = dispersion
 
   return (
@@ -119,7 +123,7 @@ export default function LiquidGlass({
         ref={ref}
         className={className}
         style={{
-          background: `linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01)), ${tint}`,
+          background: `linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01)), ${fx ? tint : 'rgba(10,15,32,0.42)'}`,
           backdropFilter: filter,
           WebkitBackdropFilter: filter,
           borderRadius: radius,

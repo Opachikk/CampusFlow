@@ -1,6 +1,6 @@
 'use client';
 
-import { Link } from 'next-view-transitions';
+import Link from 'next/link';
 import { useState } from 'react';
 import { CATEGORIES, CLUBS, sortEvents } from '@/lib/data';
 import { useApp } from '@/lib/store';
