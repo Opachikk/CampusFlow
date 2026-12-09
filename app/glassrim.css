@@ -1,0 +1,12 @@
+/* Phone glass: iOS cannot bend what is behind the glass, so the "lens" is drawn on the rim instead:
+   fine specular edges, a faint cool and warm colour fringe (the colour split seen on desktop) and a soft glare.
+   Kept subtle so it matches the desktop glass. */
+.lg-rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 72%, rgba(255,255,255,0.04) 100%);
+  box-shadow:
+    inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,0.36),
+    inset -1.5px -1.5px 1px -0.5px rgba(255,255,255,0.20),
+    inset 0 0 0 1px rgba(255,255,255,0.09),
+    inset 4px 4px 10px -5px rgba(130,210,255,0.20),
+    inset -4px -4px 10px -5px rgba(255,150,215,0.14),
+    inset 0 0 20px rgba(255,255,255,0.04); }

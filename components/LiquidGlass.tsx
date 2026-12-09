@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState } from 'react';
  * Liquid glass: content scrolling underneath is refracted at the rim (like a convex lens),
  * with slight colour dispersion, saturation and a soft specular edge.
  * Uses an SVG displacement map via `backdrop-filter: url(#…)`, which Chromium browsers
- * (Chrome, Edge, Brave, Android) support. Safari/Firefox fall back to a clean blur.
+ * (Chrome, Edge, Brave, Android Chrome) support. iOS and Firefox fall back to crisp glass with a drawn rim.
  */
 
 type Props = React.HTMLAttributes<HTMLDivElement> & {
@@ -16,12 +16,16 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
   tint?: string;        // body tint colour
 };
 
-// The refraction filter is only used on desktop Chromium. Phones (iOS Safari can't do it at all, and
-// the 3-pass displacement is heavy for mobile GPUs) get a light, crisp glass instead.
-const canRefract = () =>
-  typeof navigator !== 'undefined' &&
-  /Chrome\//.test(navigator.userAgent) && !/Firefox|OPR\//.test(navigator.userAgent) &&
-  typeof matchMedia !== 'undefined' && matchMedia('(pointer: fine)').matches;
+// Refraction needs `backdrop-filter: url(#svg)`, which every Chromium browser supports (desktop Chrome/Edge,
+// Android Chrome, Samsung Internet). iOS browsers (WebKit) and Firefox can't, so they get the crisp fallback.
+// Very low-memory Android phones also use the fallback so scrolling stays smooth.
+const canRefract = () => {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent;
+  if (!/Chrome\//.test(ua) || /Firefox|OPR\/|CriOS|FxiOS/.test(ua)) return false;
+  const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  return !(typeof mem === 'number' && mem < 3);
+};
 
 function buildMap(w: number, h: number, radius: number, bezel: number) {
   const s = 2; // render the map at 2x for smooth edges
@@ -95,7 +99,7 @@ export default function LiquidGlass({
   }, [ok, radius, bezel]);
 
   const id = `lg-${uid}`;
-  const filter = fx ? `url(#${id})` : 'blur(8px) saturate(1.5)';
+  const filter = fx ? `url(#${id})` : 'saturate(1.7) brightness(1.08)';
   const sR = refraction * 2, sG = sR * 0.94, sB = sR * 0.88; // different bend per colour = dispersion
 
   return (
@@ -123,7 +127,7 @@ export default function LiquidGlass({
         ref={ref}
         className={className}
         style={{
-          background: `linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01)), ${fx ? tint : 'rgba(10,15,32,0.42)'}`,
+          background: `linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.01)), ${fx ? tint : 'rgba(10,15,32,0.33)'}`,
           backdropFilter: filter,
           WebkitBackdropFilter: filter,
           borderRadius: radius,
@@ -133,6 +137,7 @@ export default function LiquidGlass({
         }}
         {...rest}
       >
+        {!fx && <span aria-hidden className="lg-rim" />}
         {children}
       </div>
     </>
