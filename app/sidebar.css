@@ -1,46 +1,5 @@
-/* Sidebar: dark liquid-glass panel, matching the Figma design. */
-.sb-panel {
-  position: absolute; right: 0; top: 0; height: 100%; width: 296px;
-  display: flex; flex-direction: column; padding: 40px 22px 18px;
-  border-top-left-radius: 34px; border-bottom-left-radius: 34px;
-  /* colours come from the active app theme (set as --sb-* on the element) */
-  --sb-hi: color-mix(in srgb, var(--sb-a) 80%, white);
-  background:
-    radial-gradient(120% 52% at 88% 18%, color-mix(in srgb, var(--sb-hi) 55%, transparent), transparent 62%),
-    radial-gradient(90% 38% at 6% 62%, color-mix(in srgb, var(--sb-b) 50%, transparent), transparent 66%),
-    linear-gradient(180deg, color-mix(in srgb, var(--sb-bg) 62%, transparent), color-mix(in srgb, var(--sb-bg) 74%, transparent));
-  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
-  box-shadow: -26px 0 60px rgba(0,0,0,0.35);
-}
-.sb-panel::before, .sb-card::before, .sb-item::before, .sb-btn::before, .sb-round::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: linear-gradient(145deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.06) 40%, rgba(255,255,255,0.05) 62%, rgba(255,255,255,0.24) 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
+/* Sidebar styling lives in components/Sidebar.tsx (glass layers matching the Figma design). */
 
-/* small round glass controls: close button and edit badges */
-.sb-round { display: flex; align-items: center; justify-content: center; border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
- color: rgba(255,255,255,0.9); }
 
-/* notifications card: bright blue at the top, fading to dark glass */
-.sb-card { position: relative; border-radius: 28px; padding: 16px 14px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--sb-hi) 66%, transparent) 0%, color-mix(in srgb, var(--sb-a) 42%, transparent) 34%, color-mix(in srgb, var(--sb-bg) 55%, transparent) 100%);
- }
-
-/* notification pills lose their glow the further down the list they are */
-.sb-item { position: relative; display: flex; min-height: 46px; align-items: center; justify-content: center; border-radius: 23px;
-  padding: 8px 14px; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.3; color: rgba(255,255,255,0.96);
- }
-.sb-item[data-lvl="0"] { background: linear-gradient(100deg, color-mix(in srgb, var(--sb-hi) 30%, transparent), color-mix(in srgb, var(--sb-hi) 52%, transparent)); }
-.sb-item[data-lvl="1"] { background: linear-gradient(180deg, color-mix(in srgb, var(--sb-a) 55%, transparent), color-mix(in srgb, var(--sb-a) 30%, transparent)); }
-.sb-item[data-lvl="2"] { background: linear-gradient(180deg, color-mix(in srgb, var(--sb-bg) 72%, transparent), color-mix(in srgb, var(--sb-bg) 52%, transparent)); }
-
-.sb-btn { position: relative; display: flex; height: 46px; width: 100%; align-items: center; border-radius: 15px; padding: 0 15px;
-  font-size: 17px; font-weight: 600; color: #fff;
-  background: linear-gradient(180deg, rgba(255,255,255,0.075), rgba(255,255,255,0.02));
- transition: transform .15s ease; }
-.sb-btn:active { transform: scale(0.98); }
-.sb-btn-danger { background: linear-gradient(100deg, rgba(150,40,52,0.42), rgba(70,22,34,0.30)); }
-.sb-btn-danger::before { background: linear-gradient(145deg, rgba(255,140,150,0.34) 0%, rgba(255,255,255,0.06) 45%, rgba(255,255,255,0.22) 100%); }
+/* freeze the drifting background glows while the sidebar is open: the glass over them is then static (cheap) */
+body:has([data-sidebar='open']) .ambient-blob { animation-play-state: paused; }

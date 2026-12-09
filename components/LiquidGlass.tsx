@@ -14,6 +14,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
   bezel?: number;       // width of the refracting rim in px
   refraction?: number;  // max displacement in px at the very edge
   tint?: string;        // body tint colour
+  saturation?: number;  // colour boost of what's behind the glass (1 = none). Stacked glass layers should use 1
 };
 
 // Refraction needs `backdrop-filter: url(#svg)`, which every Chromium browser supports (desktop Chrome/Edge,
@@ -75,7 +76,7 @@ export const CH = {
 
 export default function LiquidGlass({
   children, className, style, radius = 32, bezel = 18, refraction = 26,
-  tint = 'rgba(10,15,32,0.26)', ...rest
+  tint = 'rgba(10,15,32,0.26)', saturation = 1.5, ...rest
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -99,7 +100,7 @@ export default function LiquidGlass({
   }, [ok, radius, bezel]);
 
   const id = `lg-${uid}`;
-  const filter = fx ? `url(#${id})` : 'blur(14px) saturate(1.5)';
+  const filter = fx ? `url(#${id})` : `blur(14px) saturate(${saturation})`;
   const sR = refraction * 2, sG = sR * 0.94, sB = sR * 0.88; // different bend per colour = dispersion
 
   return (
@@ -118,7 +119,7 @@ export default function LiquidGlass({
               <feBlend in="R" in2="G" mode="screen" result="RG" />
               <feBlend in="RG" in2="B" mode="screen" result="RGB" />
               <feGaussianBlur in="RGB" stdDeviation="0.5" result="soft" />
-              <feColorMatrix in="soft" type="saturate" values="1.5" />
+              <feColorMatrix in="soft" type="saturate" values={String(saturation)} />
             </filter>
           </defs>
         </svg>
