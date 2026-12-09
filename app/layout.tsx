@@ -5,7 +5,6 @@ import './transitions.css';
 import './splash.css';
 import './ambient.css';
 import './sidebar.css';
-import './glassrim.css';
 import { AppProvider } from '@/lib/store';
 import Shell from '@/components/Shell';
 
